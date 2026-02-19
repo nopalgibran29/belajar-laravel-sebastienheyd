@@ -136,20 +136,13 @@ php artisan db:seed
 php artisan migrate --seed
 ```
 
-### 6) Boilerplate sudah discaffold (di repo ini)
-Project ini sudah pernah menjalankan:
+### 6) Publish boilerplate (jika belum pernah)
+Jika project baru pertama kali memasang package ini, publish aset & konfigurasi:
 ```bash
-php artisan boilerplate:scaffold
+php artisan vendor:publish --tag=boilerplate
 ```
 
-Jadi untuk tim yang hanya **clone repo**, biasanya **tidak perlu** menjalankan `vendor:publish` lagi.
-
-Jika suatu saat butuh **republish aset/config** (misalnya setelah update versi package), baru jalankan:
-```bash
-php artisan vendor:publish --tag=boilerplate --force
-```
-
-> Hati-hati: `--force` bisa menimpa file yang sudah ada.
+> Catatan: untuk update aset pada Laravel versi lama, lihat bagian **Package update** di bawah.
 
 ### 7) (Opsional) Install & build asset front-end
 Kalau project menggunakan Vite/Mix atau ada file `package.json`:
@@ -168,22 +161,17 @@ php artisan serve
 Akses:
 - Admin panel: `http://localhost:8000/admin`
 
-### 9) Membuat user admin pertama (jika belum ada)
-Jika tidak ada seeder user default, kamu bisa buat manual lewat Tinker:
+### 9) Membuat user admin pertama (karena /admin akan redirect ke Register)
+Saat mengakses `http://127.0.0.1:8000/admin`, aplikasi akan otomatis redirect ke halaman **Register** jika belum ada akun (atau belum login).
+
+1) Pastikan database sudah siap dan migrasi sudah dijalankan:
 ```bash
-php artisan tinker
+php artisan migrate
 ```
 
-Lalu (contoh umum):
-```php
-\ App\Models\User::create([
-\   'name' => 'Admin',
-\   'email' => 'admin@example.com',
-\   'password' => bcrypt('password')
-\ ]);
-```
-
-> Catatan: Nama model/namespace bisa berbeda tergantung struktur project.
+2) Buka:
+- `http://127.0.0.1:8000/admin`
+- Daftarkan akun pertama lewat **Register**
 
 ### 10) Troubleshooting cepat
 - **"Could not open input file: artisan"** → pastikan terminal berada di folder root Laravel (yang ada file `artisan`).
