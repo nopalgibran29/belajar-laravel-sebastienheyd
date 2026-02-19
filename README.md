@@ -86,6 +86,117 @@ php artisan serve
 
 Now you can point your browser to [http://localhost:8000/admin](http://localhost:8000/admin)
 
+---
+
+## Quick Start (untuk Tim / Developer)
+
+Bagian ini adalah langkah tambahan supaya anggota tim bisa langsung menjalankan project yang memakai **sebastienheyd/boilerplate** tanpa perlu menebak-nebak setup.
+
+### 0) Prasyarat
+Pastikan sudah terpasang:
+- **PHP** (sesuai versi Laravel project) + ekstensi umum (mbstring, openssl, pdo, fileinfo, tokenizer, xml, ctype)
+- **Composer**
+- **Database** (MySQL/MariaDB/PostgreSQL sesuai konfigurasi project)
+- (Opsional tapi umum) **Node.js + npm** jika project memakai Vite/Mix untuk asset front-end
+
+### 1) Clone & masuk ke folder project
+```bash
+git clone <repo-url>
+cd <nama-folder-project>
+```
+
+### 2) Install dependency backend
+```bash
+composer install
+```
+
+### 3) Siapkan file environment
+```bash
+cp .env.example .env
+```
+
+Lalu set minimal ini di `.env`:
+- `APP_NAME`, `APP_URL`
+- `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+
+### 4) Generate key aplikasi
+```bash
+php artisan key:generate
+```
+
+### 5) Jalankan migrasi (dan seed bila ada)
+```bash
+php artisan migrate
+```
+
+Jika project menyediakan seeder (opsional):
+```bash
+php artisan db:seed
+# atau:
+php artisan migrate --seed
+```
+
+### 6) Boilerplate sudah discaffold (di repo ini)
+Project ini sudah pernah menjalankan:
+```bash
+php artisan boilerplate:scaffold
+```
+
+Jadi untuk tim yang hanya **clone repo**, biasanya **tidak perlu** menjalankan `vendor:publish` lagi.
+
+Jika suatu saat butuh **republish aset/config** (misalnya setelah update versi package), baru jalankan:
+```bash
+php artisan vendor:publish --tag=boilerplate --force
+```
+
+> Hati-hati: `--force` bisa menimpa file yang sudah ada.
+
+### 7) (Opsional) Install & build asset front-end
+Kalau project menggunakan Vite/Mix atau ada file `package.json`:
+```bash
+npm install
+npm run dev
+# atau untuk build produksi:
+npm run build
+```
+
+### 8) Jalankan aplikasi
+```bash
+php artisan serve
+```
+
+Akses:
+- Admin panel: `http://localhost:8000/admin`
+
+### 9) Membuat user admin pertama (jika belum ada)
+Jika tidak ada seeder user default, kamu bisa buat manual lewat Tinker:
+```bash
+php artisan tinker
+```
+
+Lalu (contoh umum):
+```php
+\ App\Models\User::create([
+\   'name' => 'Admin',
+\   'email' => 'admin@example.com',
+\   'password' => bcrypt('password')
+\ ]);
+```
+
+> Catatan: Nama model/namespace bisa berbeda tergantung struktur project.
+
+### 10) Troubleshooting cepat
+- **"Could not open input file: artisan"** → pastikan terminal berada di folder root Laravel (yang ada file `artisan`).
+- Error DB (migrate gagal) → cek `.env` dan pastikan service database aktif.
+- Permission/storage error → coba:
+  ```bash
+  php artisan storage:link
+  php artisan config:clear
+  php artisan cache:clear
+  ```
+
+---
+
 ## Package update (Laravel < 8.6.9)
 
 Boilerplate comes with assets such as Javascript, CSS, and images. Since you typically will need to overwrite the assets
