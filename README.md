@@ -136,13 +136,20 @@ php artisan db:seed
 php artisan migrate --seed
 ```
 
-### 6) Publish boilerplate (jika belum pernah)
-Jika project baru pertama kali memasang package ini, publish aset & konfigurasi:
+### 6) Boilerplate sudah discaffold (di repo ini)
+Project ini sudah pernah menjalankan:
 ```bash
-php artisan vendor:publish --tag=boilerplate
+php artisan boilerplate:scaffold
 ```
 
-> Catatan: untuk update aset pada Laravel versi lama, lihat bagian **Package update** di bawah.
+Jadi untuk tim yang hanya **clone repo**, biasanya **tidak perlu** menjalankan `vendor:publish` lagi.
+
+Jika suatu saat butuh **republish aset/config** (misalnya setelah update versi package), baru jalankan:
+```bash
+php artisan vendor:publish --tag=boilerplate --force
+```
+
+> Hati-hati: `--force` bisa menimpa file yang sudah ada.
 
 ### 7) (Opsional) Install & build asset front-end
 Kalau project menggunakan Vite/Mix atau ada file `package.json`:
@@ -172,6 +179,7 @@ php artisan migrate
 2) Buka:
 - `http://127.0.0.1:8000/admin`
 - Daftarkan akun pertama lewat **Register**
+- **Login** dengan akun yang sudah di daftarkan
 
 ### 10) Troubleshooting cepat
 - **"Could not open input file: artisan"** → pastikan terminal berada di folder root Laravel (yang ada file `artisan`).
