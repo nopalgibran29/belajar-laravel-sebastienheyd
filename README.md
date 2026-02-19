@@ -193,6 +193,65 @@ php artisan migrate
 
 ---
 
+## Quick Start Docker (untuk Tim / Developer)
+Bagian ini adalah langkah tambahan supaya anggota tim bisa langsung menjalankan project yang memakai **Docker** tanpa perlu menebak-nebak setup.
+
+### 1) Letakkan folder docker dan file ._docker setara dengan folder public
+
+### 2) Ubah volumes path pada file docker-compose.yml
+Ubah path folder nya saja, untuk :/var/www/html biarkan
+```bash
+D:\CodeCamp\project-bipa:/var/www/html # Mount source code di host ke dalam container
+```
+
+### 3) Tambahkan db di file docker-compose.yml
+tambahkan kode di bawah ini dan tempatkan di dalam services
+```bash
+db:
+    image: mysql:8.0
+    container_name: bipa-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: test_bipa_db
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306" # Port 3307 di laptop kamu, 3306 di dalam container
+    volumes:
+      - ./mysql_data:/var/lib/mysql # Agar data database tidak hilang saat container mati
+```
+
+### 4) Sesuaikan di file .env
+sesuaikan file .env dengan db di file docker compose.yml sehingga : 
+```bash
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=test_bipa_db
+DB_USERNAME=root
+DB_PASSWORD=rootpassword
+```
+
+### 5) Ubah volumes path
+Ubah path folder nya saja, untuk :/var/www/html biarkan
+```bash
+D:\CodeCamp\project-bipa:/var/www/html # Mount source code di host ke dalam container
+```
+
+### 6) Menjalankan Container
+```bash
+docker-compose up -d --build
+```
+
+### 7) Masuk ke Container
+```bash
+docker exec -it sistem-bipa bash
+```
+### 8) Jika sudah di root@ jalankan
+```bash
+php artisan migrate
+```
+
+
 ## Package update (Laravel < 8.6.9)
 
 Boilerplate comes with assets such as Javascript, CSS, and images. Since you typically will need to overwrite the assets
